@@ -8,10 +8,10 @@ This page provides an objective, verified status report of the ENV-GUARD reposit
 
 | Metric | Status |
 | :--- | :--- |
-| **Current Published Release** | `v0.1.0` |
-| **Release Tag** | [`v0.1.0`](https://github.com/MEGZE-0/ENV-GUARD/releases/tag/v0.1.0) |
+| **Current Published Release** | `v0.2.0` |
+| **Release Tag** | [`v0.2.0`](https://github.com/MEGZE-0/ENV-GUARD/releases) |
 | **Release Date** | October 2026 |
-| **Release Type** | Initial Public Preview / Pre-release |
+| **Release Type** | Web Dashboard & Security Hardening Release |
 | **PyPI Status** | **Not yet published to PyPI.** Install from Git clone or build local wheels. |
 | **Repository Visibility** | Public ([MEGZE-0/ENV-GUARD](https://github.com/MEGZE-0/ENV-GUARD)) |
 
@@ -35,7 +35,7 @@ Every commit to `main` must pass the mandatory release-quality-gate workflow:
 
 - **Linting:** Zero warnings with `ruff check .`.
 - **Formatting:** 100% compliant with `ruff format --check .`.
-- **Test Suite:** 280 test cases across parsing, interpolation, security boundaries, API, and CLI.
+- **Test Suite:** Over 280 test cases across parsing, interpolation, security boundaries, API, Web Dashboard UI serving, and CLI.
 - **Test Coverage:** $\ge 94\%$ total branch/statement coverage (enforced threshold is $\ge 85\%$).
 - **Secret Redaction Audit:** Dedicated test suite (`test_secret_leakage.py`) guarantees that dummy secrets are never echoed in reports, logs, or error responses.
 - **Package Integrity:** Clean builds with `python -m build` producing valid source archives (`.tar.gz`) and platform-independent wheels (`.whl`).

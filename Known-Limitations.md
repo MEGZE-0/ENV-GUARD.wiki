@@ -1,6 +1,6 @@
 # Known Limitations
 
-To ensure technical transparency, this page documents the operational boundaries and intentional limitations of ENV-GUARD v0.1.0.
+To ensure technical transparency, this page documents the operational boundaries and intentional limitations of ENV-GUARD v0.2.0.
 
 ---
 

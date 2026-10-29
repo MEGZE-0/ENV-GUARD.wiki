@@ -2,7 +2,7 @@
 
 ENV-GUARD requires **Python 3.11 or newer**.
 
-> ℹ️ **PyPI Note:** ENV-GUARD is currently in its initial public preview (`v0.1.0`). It is not yet distributed via `pip install compose-env-guard` on public PyPI. Follow the Git clone or wheel build instructions below.
+> ℹ️ **PyPI Note:** ENV-GUARD is currently in active development (`v0.2.0`). It is not yet distributed via `pip install compose-env-guard` on public PyPI. Follow the Git clone or wheel build instructions below.
 
 ---
 
@@ -34,9 +34,9 @@ cd ENV-GUARD
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 3. Install core CLI and dependencies
+# 3. Install core CLI and dependencies (add [api] for Web Dashboard)
 pip install --upgrade pip
-pip install .
+pip install ".[api]"
 
 # 4. Verify installation
 composeguard version
@@ -53,9 +53,9 @@ cd ENV-GUARD
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# 3. Install core CLI
+# 3. Install core CLI and dependencies (add [api] for Web Dashboard)
 python -m pip install --upgrade pip
-python -m pip install .
+python -m pip install ".[api]"
 
 # 4. Verify installation
 composeguard version
@@ -73,9 +73,9 @@ composeguard version
 
 ---
 
-## Method 2: Optional HTTP API Dependencies
+## Method 2: Optional HTTP API & Web Dashboard Dependencies
 
-If you plan to use the local FastAPI service or test the Web Dashboard, install the `api` extra:
+If you plan to use the local FastAPI service or the interactive Web Dashboard, install the `api` extra:
 
 ```bash
 pip install ".[api]"
@@ -97,7 +97,7 @@ pip install build
 python -m build
 
 # Install the generated wheel from dist/
-pip install dist/compose_env_guard-0.1.0-py3-none-any.whl
+pip install dist/compose_env_guard-0.2.0-py3-none-any.whl
 ```
 
 ---

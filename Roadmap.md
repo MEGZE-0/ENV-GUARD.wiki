@@ -29,22 +29,23 @@ This roadmap outlines past milestones, active work, and planned architectural ev
 
 ---
 
-### v0.2.0 — Web Dashboard First (Planned / In Progress)
+### v0.2.0 — Web Dashboard & Security Hardening (Released)
 - Integrated local browser dashboard served via `composeguard serve --open`.
 - Zero-Node.js architecture: pure semantic HTML5, responsive CSS tokens, and vanilla ES6 JavaScript.
 - Drag-and-drop file dropzone and folder picker for zero-friction project scanning.
 - Dynamic severity filters (Errors, Warnings, Info) and instant search bar.
 - Service and template inspection tables with inline rule explanation modals.
 - Client-side JSON and Markdown export downloads.
+- Built-in preloaded demo presets for healthy and broken projects (`/api/v1/scan/demo`).
 - Hardened security middleware: strict localhost binding, DNS rebinding prevention (`Host` validation), and cross-origin request filtering.
-- Standardized SPDX license identifiers and `CITATION.cff`.
+- Standardized SPDX license identifiers and academic citation metadata (`CITATION.cff`).
 
 ---
 
-### Future — Env Safe Vault Subsystem (Under Consideration)
+### v0.3.0 — Env Safe Vault Subsystem (Planned)
 - Cryptographic vault file format (`.composeguard.vault`) for storing and synchronizing environment values across developer machines.
 - Authenticated Encryption with Associated Data (AES-256-GCM / ChaCha20-Poly1305).
 - Memory-hard Key Derivation Function via Argon2id (64 MiB, 3 iterations, 4 lanes).
 - Native Docker Compose secrets integration and memory-only child process injection (`composeguard vault run`).
 - Strict isolation: zero-secret-leakage guarantee maintained across all scanner reports.
-- *Status: Architecture and threat model published in `docs/architecture/env-safe.md`. Implementation deferred until comprehensive cryptographic review.*
+- *Status: Architecture and threat model published in `docs/architecture/env-safe.md`. Implementation scheduled following comprehensive cryptographic review.*

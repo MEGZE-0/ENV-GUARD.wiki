@@ -4,7 +4,7 @@ ENV-GUARD (`compose-env-guard`) provides a focused set of static analysis capabi
 
 ---
 
-## 🔍 Core Capabilities (v0.1.0)
+## 🔍 Core Capabilities (v0.2.0)
 
 ### 1. AST Node-Tree Compose Parsing
 Unlike standard YAML loaders that parse files into native Python dictionaries—discarding duplicate keys, anchors, and source line numbers—ENV-GUARD uses `yaml.compose`.
@@ -57,20 +57,24 @@ Eight distinct validation rules audit configuration consistency:
 - Operates on file *contents* in memory; never reads host filesystem paths from HTTP clients.
 - Hardened with DNS rebinding protection and cross-origin request filtering.
 
+### 9. Interactive Web Dashboard
+- **Browser-Based Scanner:** Launched directly with `composeguard serve --open`.
+- **Responsive UI:** Clean, modern interface with Dark and Light mode theme toggle.
+- **Zero-Node.js Architecture:** Built with pure semantic HTML5, CSS design tokens, and vanilla ES6 JavaScript. No Node.js runtime or npm dependencies required.
+- **Drag-and-Drop & Folder Selection:** Inspect Compose files and `.env.example` templates instantly via browser dropzones or folder pickers without persistent file uploads.
+- **Dynamic Diagnostics:** Real-time filtering by severity (Errors, Warnings, Info) and instantaneous text search across rule codes, descriptions, and file locations.
+- **Service & Finding Overviews:** Detailed service summaries, analyzed file badges, and collapsible finding cards with remediation guidance.
+- **Export Capabilities:** One-click downloads of scan results in standardized JSON or GitHub-flavored Markdown.
+- **Preloaded Demo Scenarios:** Built-in "Healthy Project" and "Broken Project" presets for rapid evaluation.
+
 ---
 
 ## 🔮 Future & Proposed Features
 
 The following features represent active design proposals on the roadmap:
 
-### Local Web Dashboard (Planned v0.2.0)
-- Browser-based visual scanner interface running directly from `composeguard serve --open`.
-- Drag-and-drop file dropzone and project folder pickers.
-- Interactive filtering by severity, dynamic rule search, and one-click JSON/Markdown downloads.
-- Zero-Node.js architecture: built with semantic HTML, CSS tokens, and vanilla ES6 JavaScript.
-
 ### Env Safe: Encrypted Vault Subsystem (Exploratory v0.3.0+)
 - Cryptographically secure environment variable vault (`.composeguard.vault`).
 - Authenticated Encryption with Associated Data (AES-256-GCM / ChaCha20-Poly1305) with Argon2id key derivation.
 - Elimination of plaintext disk `.env` files via direct Docker Compose secrets mapping and memory pipes.
-- *Note: In accordance with our security commitments, secret-handling endpoints are isolated and deferred until threat-modeling and cryptographic review are complete.*
+- *Status: Architecture and threat model published in `docs/architecture/env-safe.md`. In accordance with our security commitments, secret-handling endpoints are isolated and deferred until threat-modeling and cryptographic review are complete.*

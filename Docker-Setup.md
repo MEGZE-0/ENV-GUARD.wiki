@@ -25,7 +25,7 @@ docker build -t compose-env-guard .
 Verify image creation:
 ```bash
 docker run --rm compose-env-guard version
-# Output: composeguard 0.1.0
+# Output: composeguard 0.2.0
 ```
 
 ---
@@ -67,9 +67,9 @@ docker run --rm \
 
 ---
 
-## Running the HTTP API with Docker Compose
+## Running the HTTP API & Dashboard with Docker Compose
 
-ENV-GUARD includes a production-hardened `compose.yaml` to run the optional FastAPI service:
+ENV-GUARD includes a production-hardened `compose.yaml` to run the FastAPI service and Web Dashboard:
 
 ```bash
 # 1. Build and start the service in detached mode
@@ -80,10 +80,11 @@ docker compose ps
 
 # 3. Test the health endpoint
 curl http://127.0.0.1:8000/health
-# {"status":"ok","version":"0.1.0"}
+# {"status":"ok","version":"0.2.0"}
 
-# 4. View interactive OpenAPI documentation
-# Open http://localhost:8000/docs in your browser
+# 4. Access the Web Dashboard and API Docs
+# Open http://localhost:8000/ in your browser for the Web Dashboard
+# Open http://localhost:8000/docs for interactive OpenAPI docs
 
 # 5. Stop the container
 docker compose down

@@ -28,7 +28,7 @@ python -m pip install .
 Verify that the CLI is accessible:
 ```bash
 composeguard version
-# Output: composeguard 0.1.0
+# Output: composeguard 0.2.0
 ```
 
 ---
@@ -42,7 +42,7 @@ composeguard --help
 You will see four primary commands:
 - `scan`: Audits a Docker Compose project directory.
 - `rules`: Lists all implemented validation rules and their detection logic.
-- `serve`: Launches the optional local FastAPI HTTP service.
+- `serve`: Launches the local HTTP API and interactive Web Dashboard.
 - `version`: Displays the installed version string.
 
 To inspect the built-in rule catalog:
@@ -165,3 +165,20 @@ echo $LASTEXITCODE
 - `0`: Scan passed (no findings meeting or exceeding the `--fail-on` threshold).
 - `1`: Scan failed (one or more findings met the threshold).
 - `2`: Input or configuration error (invalid YAML, missing compose file, or unreadable path).
+
+---
+
+## Step 7: Launch the Web Dashboard
+
+To inspect Docker Compose files visually in your browser with real-time severity filters, instant search, and export options:
+
+```bash
+# Ensure API dependencies are installed
+pip install ".[api]"
+
+# Start the dashboard and open it in your browser
+composeguard serve --open
+```
+
+The Web Dashboard opens at `http://127.0.0.1:8000/`. You can drag-and-drop a `compose.yaml` and `.env.example` directly into the dropzone, or click the **Load Demo** buttons to test the scanner interactively.
+
