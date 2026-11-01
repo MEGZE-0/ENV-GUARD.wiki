@@ -14,4 +14,6 @@ Verified against GitHub and main on 2026-11-01.
 
 ## Proposals
 
+The audit candidate [PR #5](https://github.com/MEGZE-0/ENV-GUARD/pull/5), commit `9e1fa34`, is open and unmerged. Its [push CI](https://github.com/MEGZE-0/ENV-GUARD/actions/runs/41259020419) and [PR CI](https://github.com/MEGZE-0/ENV-GUARD/actions/runs/41259059124) passed all seven jobs, including Python 3.11–3.13, packaging, Docker and Ubuntu/Windows composite-action smoke tests. Local complete runs on Windows/Python 3.11.15 and 3.14.7 each passed 273 tests with 10 capability skips and 94.54% coverage. These results apply to the proposed hardening commit, not a new release.
+
 The read-only browser dashboard is a v0.2.0 candidate. Env Safe is a separate design requiring cryptographic review; no vault implementation or secret-management routes are included.
