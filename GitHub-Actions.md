@@ -77,8 +77,8 @@ jobs:
 
 ## Runner Compatibility
 
-The action is tested and verified on:
-- **`ubuntu-24.04` / `ubuntu-22.04`** (Primary Linux runners)
+The current workflow configures smoke tests on the following runners. Check the relevant commit's Actions run for actual results:
+- **`ubuntu-24.04`** (Linux runner)
 - **`windows-latest`** (Requires Git Bash installed on runner, standard on GitHub-hosted images)
 
 ---

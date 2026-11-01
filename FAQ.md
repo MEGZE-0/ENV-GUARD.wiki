@@ -1,7 +1,7 @@
 # Frequently Asked Questions (FAQ)
 
 ### 1. Does ENV-GUARD read or upload my secret keys?
-**No.** Real `.env` files are never read by default. When an example template is inspected, the parser reads only variable names. Furthermore, ENV-GUARD has zero network capabilities and sends no data anywhere.
+**No.** Real `.env` files are never read by default. When an example template is inspected, the parser reads text and retains only variable names. Scanning makes no outbound network requests. The optional local HTTP API receives submitted file contents; do not submit real secrets.
 
 ### 2. Does ENV-GUARD modify my files?
 **No.** ENV-GUARD is strictly a read-only static analyzer. It never writes to, formats, or alters your project files.

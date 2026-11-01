@@ -46,7 +46,7 @@ pytest --cov=compose_env_guard --cov-report=term-missing
 
 ### Coverage Standard
 - Project configuration enforces a minimum coverage threshold of **85.0%** in `pyproject.toml`.
-- Current release branch coverage is **>94%**. Pull requests reducing coverage below 85% fail CI automatically.
+- The 2026-11-01 clean baseline measured **94.39%** coverage on Windows/Python 3.11.15 excluding Docker tests. The configured coverage gate is 85%; see commit-specific CI for hosted results.
 
 ---
 

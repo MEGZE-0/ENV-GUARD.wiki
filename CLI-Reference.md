@@ -96,7 +96,7 @@ composeguard rules --format json
 
 ## `composeguard serve`
 
-Runs the local HTTP API and interactive Web Dashboard. Requires the `api` extra (`pip install ".[api]"`).
+Runs the optional local HTTP API and web service. Requires the `api` extra (`pip install ".[api]"`).
 
 ### Usage
 ```bash
@@ -106,14 +106,10 @@ composeguard serve [OPTIONS]
 ### Options
 - `--host`: Interface to bind. Default: `127.0.0.1`.
 - `--port`: TCP port number. Default: `8000`.
-- `--open / --no-open`: Automatically open the web dashboard in your default browser. Default: `--no-open`.
-
-### Description
-Starts the local Uvicorn server hosting the FastAPI backend and the interactive Single-Page Application (SPA) Web Dashboard. Navigating to `http://127.0.0.1:8000/` opens the dashboard for drag-and-drop scanning and inspection.
 
 ### Example
 ```bash
-composeguard serve --open
+composeguard serve
 ```
 
 ---
@@ -124,5 +120,5 @@ Displays the version of the installed package.
 
 ```bash
 composeguard version
-# Output: composeguard 0.2.0
+# Output: composeguard 0.1.0
 ```

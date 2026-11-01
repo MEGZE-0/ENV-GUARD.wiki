@@ -29,7 +29,7 @@ An environment variable supplied outside of local `.env` files (e.g. from the ho
 A discrete issue detected during a scan, containing a unique rule ID (e.g. `CEG001`), severity level, file location, explanation, remediation suggestion, and uncertainty caveat.
 
 ### Privacy by Design
-The architectural principle ensuring that sensitive values are never read, printed, stored, or transmitted by the static analysis engine.
+The architectural principle ensuring that private environment files are not read by default and parsed values are excluded from reports.
 
 ### Rule Severity
 The classification of a finding's impact: `error` (blocks deployment), `warning` (potential misconfiguration), or `info` (informational or optimization note).

@@ -42,7 +42,7 @@ A formal JSON Schema is published at `docs/report.schema.json`.
   "schema_version": "1.0",
   "tool": {
     "name": "compose-env-guard",
-    "version": "0.2.0"
+    "version": "0.1.0"
   },
   "project": "my-compose-app",
   "status": "failed",

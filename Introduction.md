@@ -55,6 +55,6 @@ ENV-GUARD runs as a zero-knowledge static analyzer against your project files:
 To maintain a strict security boundary and avoid false certainty, ENV-GUARD has deliberate scope boundaries:
 
 1. **It does not check whether variables are set in your shell.** A variable missing from `.env.example` might be provided by a CI secret runner, AWS SSM, or host shell. ENV-GUARD flags it as **undocumented** (a warning), not as "missing at runtime."
-2. **It does not read or validate secret values.** ENV-GUARD operates strictly on key *names*. Real `.env` values are never inspected or verified for correctness.
+2. **It does not validate secret values.** ENV-GUARD reads selected file text and retains variable names for reports. Private `.env` files are not read by default; explicitly included files and templates are parsed, including their values, which are discarded from reports.
 3. **It does not execute application code.** If your Go or Node.js application reads `os.Getenv("SECRET")` directly without mentioning it in `compose.yaml`, ENV-GUARD cannot observe that code-level dependency and will report the template key as "potentially unused."
 4. **It does not replace `docker compose config`.** It is a companion tool focused purely on environment hygiene and template synchronization.

@@ -9,9 +9,9 @@ Welcome to the official documentation portal for **ENV-GUARD** (application pack
 ## 🚀 At a Glance
 
 - **Primary Goal:** Eliminate broken deployments caused by undeclared or misconfigured Docker Compose environment variables.
-- **Privacy by Design:** Reads only variable *names* and structural syntax. Real secret values are **never** read, logged, stored, or transmitted.
+- **Privacy by Design:** Reads only variable *names* and structural syntax. Private env files are not read by default. Selected Compose files and templates are read and parsed; values are discarded from reports. Do not upload real secrets to the API.
 - **Zero Runtime Dependencies:** Completely static analysis. Does not require running containers, a Docker daemon, databases, or external network access to scan files.
-- **Current Version:** `v0.2.0` ([Release Notes](Releases-and-Changelog))
+- **Current Version:** `v0.1.0` ([Release Notes](https://github.com/MEGZE-0/ENV-GUARD/releases/tag/v0.1.0))
 - **License:** OSI-Approved [MIT License](https://github.com/MEGZE-0/ENV-GUARD/blob/main/LICENSE)
 - **Maintainer:** [MEGZE-0](https://github.com/MEGZE-0)
 
@@ -28,14 +28,11 @@ cd ENV-GUARD
 python -m venv .venv
 source .venv/bin/activate       # On Windows: .\.venv\Scripts\activate
 
-# 3. Install the package with optional web dashboard support
-python -m pip install ".[api]"
+# 3. Install the package
+python -m pip install .
 
-# 4. Scan a Docker Compose project directory via CLI
+# 4. Scan a Docker Compose project directory
 composeguard scan examples/healthy-project
-
-# 5. Or launch the interactive Web Dashboard in your browser
-composeguard serve --open
 ```
 
 Output:
@@ -58,7 +55,7 @@ Final status: Passed
 | Topic | Description |
 | :--- | :--- |
 | **[Introduction](Introduction)** | Learn why environment drift occurs and what ENV-GUARD checks. |
-| **[Features](Features)** | Explore the rule engine, CLI, reporters, Docker image, Web Dashboard, and API. |
+| **[Features](Features)** | Explore the rule engine, CLI, reporters, Docker image, and API. |
 | **[Project Status](Project-Status)** | Review verified platforms, version compatibility, and roadmap. |
 | **[Installation](Installation)** | Installation guides for Linux, Windows PowerShell, and macOS. |
 | **[Quick Start](Quick-Start)** | Step-by-step walkthrough analyzing healthy and broken example stacks. |
@@ -67,7 +64,7 @@ Final status: Passed
 | **[Configuration Files](Configuration-Files)** | File discovery rules, syntax forms, and `.composeguard.yaml` options. |
 | **[Validation Rules](Validation-Rules)** | Detailed index of detection rules (CEG001 through CEG008). |
 | **[Reports & Exit Codes](Reports-and-Exit-Codes)** | Guide to Terminal, JSON, and Markdown outputs and exit codes (0, 1, 2). |
-| **[API Reference](API-Reference)** | Documentation for the optional local FastAPI HTTP service and Web Dashboard. |
+| **[API Reference](API-Reference)** | Documentation for the optional local FastAPI HTTP service. |
 | **[GitHub Actions](GitHub-Actions)** | Configure automated pull-request scanning using the official action. |
 | **[Practical Examples](Practical-Examples)** | Real-world Docker Compose scenarios and remediation workflows. |
 | **[Security & Privacy](Security-and-Privacy)** | Technical details on privacy boundaries, secret redaction, and path checks. |
@@ -77,7 +74,7 @@ Final status: Passed
 | **[Architecture](Architecture)** | Internal subsystems, AST node parsing, and execution lifecycle. |
 | **[Development Guide](Development-Guide)** | Guide for contributors: test suites, Ruff formatting, and code standards. |
 | **[Contributing](Contributing)** | Community guidelines, issue templates, and pull-request workflow. |
-| **[Roadmap](Roadmap)** | Project milestones from v0.1.0/v0.2.0 to proposed encrypted vaults. |
+| **[Roadmap](Roadmap)** | Project milestones from v0.1.0 to proposed web dashboards and vaults. |
 | **[Glossary](Glossary)** | Definitions of key Docker Compose and environment concepts. |
 
 ---

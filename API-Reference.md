@@ -1,161 +1,109 @@
-# HTTP API Reference
+# HTTP API
 
-ENV-GUARD provides an optional local HTTP API built with FastAPI. It runs the exact same validation engine as the CLI (`scan_project`), but receives file *contents* across HTTP rather than reading from the host filesystem.
+The API is optional and local. It uses the same scanning engine as the CLI.
 
----
+## Run it
 
-## Architecture & Security Boundary
-
-- **Localhost by Default:** Bound strictly to `127.0.0.1:8000`. Do not publish on `0.0.0.0` or expose beyond your machine without an authenticating reverse proxy and TLS.
-- **Zero Host Filesystem Access:** Clients send file *contents* in JSON bodies. The API creates an ephemeral, private temporary directory, runs the scanner, collects the report, and shreds the directory upon request completion.
-- **DNS Rebinding Prevention:** Validates the `Host` header against `localhost`, `127.0.0.1`, and `[::1]`. Unauthorized hostnames return `403 Forbidden`.
-- **Cross-Origin & CSRF Filtering:** Rejects cross-origin POST requests and cross-site fetches.
-- **Resource Constraints:**
-  - Maximum request body: 1 MiB (`1,048,576 bytes`).
-  - Maximum single file size: 256 KiB (`262,144 bytes`).
-  - Maximum files per request: 25 files.
-
----
-
-## Starting the API
-
-Install dependencies and start the service:
+With Docker Compose (publishes port 8000 on `127.0.0.1` only):
 
 ```bash
-pip install ".[api]"
-composeguard serve
+docker compose up --build -d
+# then visit http://localhost:8000/docs in your browser
+docker compose down
 ```
 
-Interactive OpenAPI documentation is immediately available at `http://127.0.0.1:8000/docs`.
+Without Docker:
 
----
+```bash
+python -m pip install ".[api]"
+composeguard serve                   # binds to 127.0.0.1:8000
+```
 
 ## Endpoints
 
-### 1. Web Dashboard: `GET /`
-Serves the single-page application (SPA) Web Dashboard HTML.
+| Method and path | Purpose | Success |
+| --- | --- | --- |
+| `GET /health` | Liveness check. | `200 {"status": "ok", "version": "..."}` |
+| `GET /api/v1/rules` | The rule registry. | `200` list of rules |
+| `POST /api/v1/scan` | Scan uploaded file contents. | `200` report (findings included) |
+| `GET /docs` | Interactive OpenAPI documentation. | `200` |
 
-**Request:**
-```bash
-curl http://127.0.0.1:8000/
-```
+## Scan request
 
-**Response (200 OK):**
-`Content-Type: text/html; charset=utf-8` returning the interactive dashboard HTML interface.
-
----
-
-### 2. Static Assets: `GET /static/{filename}`
-Serves client-side dashboard CSS and JavaScript assets (`dashboard.css`, `dashboard.js`). Restricted strictly to authorized static files within the package UI directory.
-
----
-
-### 3. Health Check: `GET /health`
-Returns the operational status and package version.
-
-**Request:**
-```bash
-curl http://127.0.0.1:8000/health
-```
-
-**Response (200 OK):**
 ```json
 {
-  "status": "ok",
-  "version": "0.2.0"
-}
-```
-
----
-
-### 4. Rule Registry: `GET /api/v1/rules`
-Returns the complete catalog of implemented rules and their specifications.
-
-**Request:**
-```bash
-curl http://127.0.0.1:8000/api/v1/rules
-```
-
-**Response (200 OK):**
-```json
-[
-  {
-    "id": "CEG001",
-    "title": "Undocumented interpolation reference",
-    "default_severity": "warning",
-    "detects": "A variable referenced in a Compose file is not documented in the environment template.",
-    "does_not_detect": "Whether the variable is provided by the runtime shell or CI secrets."
-  }
-]
-```
-
----
-
-### 5. Scan Demo Presets: `GET /api/v1/scan/demo`
-Returns pre-packaged example project files for instant UI testing and demonstration.
-
-**Parameters:**
-- `preset` (query string): Either `healthy` (default) or `broken`.
-
-**Request:**
-```bash
-curl "http://127.0.0.1:8000/api/v1/scan/demo?preset=broken"
-```
-
-**Response (200 OK):**
-```json
-{
-  "preset": "broken",
   "files": {
-    "compose.yaml": "services:\n  api:\n    image: example/api:${IMAGE_TAG:-latest}\n...",
-    ".env.sample": "IMAGE_TAG=latest\n..."
-  }
+    "compose.yaml": "services:\n  api:\n    image: example/api:${IMAGE_TAG}\n",
+    ".env.example": "IMAGE_TAG=latest\n"
+  },
+  "fail_on": "error",
+  "env_example": ".env.example",
+  "compose_files": ["compose.yaml"]
 }
 ```
 
----
+| Field | Required | Notes |
+| --- | --- | --- |
+| `files` | yes | Mapping of file name to UTF-8 text. Root-level names only. |
+| `fail_on` | no | `error` (default), `warning`, `info` or `never`. Sets `status` in the report. |
+| `env_example` | no | Name of a template included in `files`. |
+| `compose_files` | no | Names of Compose files included in `files`. Defaults to the first standard name found. |
 
-### 6. Scan Files: `POST /api/v1/scan`
-Executes an in-memory scan of provided file contents.
+**Allowed file names:**
 
-**Request:**
+- Compose: `compose.yaml`, `compose.yml`, `docker-compose.yml`, `docker-compose.yaml`, and variants such as `compose.prod.yaml`.
+- Template: `.env.example` or `.env.sample`.
+- Configuration: `.composeguard.yaml` or `.composeguard.yml`.
+
+Env files with other names are **not accepted**. A service's `env_file` is therefore reported as not supplied (CEG007), not as missing (CEG003).
+
+## Example
+
 ```bash
-curl -X POST http://127.0.0.1:8000/api/v1/scan \
-  -H "Content-Type: application/json" \
-  -d '{
-    "files": {
-      "compose.yaml": "services:\n  api:\n    image: app:${TAG}\n",
-      ".env.example": "TAG=1.0.0\n"
-    },
-    "fail_on": "error"
-  }'
+curl -s -X POST http://127.0.0.1:8000/api/v1/scan \
+  -H 'Content-Type: application/json' \
+  -d '{"files": {"compose.yaml": "services:\n  api:\n    image: example/api:${IMAGE_TAG}\n", ".env.example": "IMAGE_TAG=latest\n"}}'
 ```
 
-**Response (200 OK):**
+Response (abridged, real output):
+
 ```json
 {
   "schema_version": "1.0",
-  "tool": {"name": "compose-env-guard", "version": "0.2.0"},
+  "tool": {"name": "compose-env-guard", "version": "0.1.0"},
   "project": "api-request",
   "status": "passed",
   "fail_on": "error",
   "counts": {"error": 0, "warning": 0, "info": 0},
-  "files": [
-    {"path": "compose.yaml", "kind": "compose", "status": "analyzed"},
-    {".env.example": "template", "status": "analyzed"}
-  ],
-  "services": ["api"],
   "findings": []
 }
 ```
 
-### HTTP Error Codes
+## Status codes
 
-| Status Code | Description |
-| :---: | :--- |
-| `400` | Invalid request headers (e.g. malformed `Content-Length`) or unrecognized demo preset. |
-| `403` | Forbidden. Request rejected by security middleware (invalid `Host` header, unauthorized cross-origin `Origin`, or `Sec-Fetch-Site: cross-site`). |
-| `404` | Static asset or endpoint not found. |
-| `413` | Request body exceeds the 1 MiB limit. |
-| `422` | Validation error (unusable JSON, missing Compose file, file exceeding 256 KiB, or invalid file names). Error details never echo submitted file contents. |
-| `500` | Internal server error. Details are logged by exception class only. |
+| Code | Meaning |
+| --- | --- |
+| `200` | The scan completed. Findings, including errors, are a successful response. |
+| `413` | The request body exceeds 1 MiB. |
+| `422` | The request is invalid: bad JSON, an unsafe or unknown file name, too many files, a file over 256 KiB, no Compose file, or an unusable input. The response describes the problem with field locations and never echoes submitted content. |
+| `500` | Unexpected server error. The body is `{"detail": "Internal server error."}`. Details are logged by exception type only. |
+
+## Guarantees
+
+- The API never reads host filesystem paths. File names are validated to be plain, root-level names from an allow-list.
+- Uploaded content is written to a private temporary directory, scanned and deleted. Nothing is stored between requests.
+- Responses never include environment values. Validation errors do not echo input.
+- No authentication, accounts or telemetry.
+
+## Security limitations
+
+The API is designed for **local use** by one developer or a trusted CI job. Before exposing it beyond your machine you must add, at a minimum:
+
+- authentication (for example an authenticating reverse proxy),
+- TLS termination,
+- rate limiting and request timeouts,
+- network controls so only intended clients can reach it.
+
+Do not publish the Docker Compose port on `0.0.0.0` or on a public address as shipped.
+
+The v0.1.0 API writes uploaded content to a temporary directory and deletes it after scanning. This is not secure erasure. It has no authentication, Host allow-list or Origin enforcement; no CORS allow policy is configured. Browser hardening is a prerequisite for the proposed dashboard.

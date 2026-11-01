@@ -1,58 +1,17 @@
 # Project Status
 
-This page provides an objective, verified status report of the ENV-GUARD repository, supported environments, and release availability.
+Verified against GitHub and main on 2026-11-01.
 
----
+- Published release: [v0.1.0 initial public preview](https://github.com/MEGZE-0/ENV-GUARD/releases/tag/v0.1.0), marked pre-release.
+- Main version: 0.1.0 at `b542226d6339b5e5bf90d7e15b9bbb497eb62969`.
+- No v0.2.0 release is published. A dashboard exists on a separate local feature branch; it is not in main or the release.
+- Python >=3.11; CI configures Python 3.11, 3.12 and 3.13 on Ubuntu plus Windows and Ubuntu composite-action smoke jobs.
+- This audit's clean baseline on Windows/Python 3.11.15: 258 passed, 8 OS-capability skips, 94.39% coverage, excluding Docker tests because their availability probe times out. Full baseline collection fails on that timeout.
+- Docker Desktop's daemon is unresponsive in the audit environment. No current local container verification is claimed.
+- Windows 10, macOS and every Docker Desktop configuration have not been independently verified by this audit.
+- Consult the relevant [Actions run](https://github.com/MEGZE-0/ENV-GUARD/actions) for commit-specific hosted results. A workflow definition is not proof of success.
+- Package distribution remains by source checkout or locally built wheel; no package was published by this audit.
 
-## 📦 Current Release
+## Proposals
 
-| Metric | Status |
-| :--- | :--- |
-| **Current Published Release** | `v0.2.0` |
-| **Release Tag** | [`v0.2.0`](https://github.com/MEGZE-0/ENV-GUARD/releases) |
-| **Release Date** | October 2026 |
-| **Release Type** | Web Dashboard & Security Hardening Release |
-| **PyPI Status** | **Not yet published to PyPI.** Install from Git clone or build local wheels. |
-| **Repository Visibility** | Public ([MEGZE-0/ENV-GUARD](https://github.com/MEGZE-0/ENV-GUARD)) |
-
----
-
-## 🖥️ Platform Verification Matrix
-
-| Platform / Environment | Verification Level | Evidence / Notes |
-| :--- | :--- | :--- |
-| **Ubuntu Linux (24.04 / 22.04)** | **Verified** | Tested in local sandbox and passed on GitHub Actions CI across Python 3.11, 3.12, and 3.13. |
-| **Windows 10 / 11 (PowerShell)** | **Verified** | Verified locally and executed on GitHub-hosted `windows-latest` runner via composite action job. |
-| **macOS (Intel / Apple Silicon)** | **Untested** | Standard Python and Docker commands are syntactically compatible, but no automated macOS runner is currently configured in CI. |
-| **Docker Engine (Linux daemon)** | **Verified** | Verified on GitHub Actions runner with real Docker daemon for non-root execution and health checks. |
-| **Docker Desktop for Windows** | **Verified** | Basic CLI container scans verified with local volume mounting (`${PWD}:/workspace:ro`). |
-
----
-
-## 🧪 Quality Gate Verification
-
-Every commit to `main` must pass the mandatory release-quality-gate workflow:
-
-- **Linting:** Zero warnings with `ruff check .`.
-- **Formatting:** 100% compliant with `ruff format --check .`.
-- **Test Suite:** Over 280 test cases across parsing, interpolation, security boundaries, API, Web Dashboard UI serving, and CLI.
-- **Test Coverage:** $\ge 94\%$ total branch/statement coverage (enforced threshold is $\ge 85\%$).
-- **Secret Redaction Audit:** Dedicated test suite (`test_secret_leakage.py`) guarantees that dummy secrets are never echoed in reports, logs, or error responses.
-- **Package Integrity:** Clean builds with `python -m build` producing valid source archives (`.tar.gz`) and platform-independent wheels (`.whl`).
-
----
-
-## ⚠️ Known Open Considerations
-
-1. **PyPI Distribution:** The project is prepared for publication, but package distribution on PyPI awaits final maintainer release signing.
-2. **macOS CI Coverage:** Adding a `macos-latest` runner to the GitHub Actions test matrix is scheduled for an upcoming release.
-3. **Advanced Compose Directives:** Compose `extends` and `include` directives across multi-repository structures are recognized as unsupported constructs (CEG005).
-
----
-
-## 🔗 Useful Links
-
-- [GitHub Releases](https://github.com/MEGZE-0/ENV-GUARD/releases)
-- [Issue Tracker](https://github.com/MEGZE-0/ENV-GUARD/issues)
-- [Changelog](https://github.com/MEGZE-0/ENV-GUARD/blob/main/CHANGELOG.md)
-- [Roadmap](https://github.com/MEGZE-0/ENV-GUARD/blob/main/ROADMAP.md)
+The read-only browser dashboard is a v0.2.0 candidate. Env Safe is a separate design requiring cryptographic review; no vault implementation or secret-management routes are included.
